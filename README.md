@@ -1,7 +1,7 @@
 # SWYNEX – Test Sensor Logic
 
 ## Project Overview
-This project tests simulated sensor readings using Python. It checks sensor values against their configured thresholds and validates input data.
+This project tests simulated sensor readings using Python and validates sensor input data.
 
 ## Sensors Tested
 - Voltage
@@ -9,40 +9,41 @@ This project tests simulated sensor readings using Python. It checks sensor valu
 - Temperature
 
 ## Project Structure
-- `input/` – Input datasets and mock JSON
-- `src/` – Sensor testing program
-- `output/` – Generated test results
-- `validation/` – Validation test program
+- `input/` – Original input datasets and mock JSON
+- `src/` – Sensor testing Python program
+- `output/` – Generated test results and evidence
+- `validation/` – Validation testing program
 
 ## Testing Logic
-- If the sensor value exceeds the threshold, the result is ALERT.
-- If the sensor value is within the threshold, the result is NORMAL.
+- Values greater than the threshold are marked ALERT.
+- Values within the threshold are marked NORMAL.
 - Missing or invalid values are marked INVALID.
 
 ## Validation Results
-Three test cases were executed:
+Three test cases were successfully executed:
 
-1. T01 – Normal input: PASS
-2. T02 – Missing input: PASS
-3. T03 – Constraint violation: PASS
+- T01 – Normal input: PASS
+- T02 – Missing or empty input: PASS
+- T03 – Constraint violation: PASS
 
 Total sensor records tested: 24.
 
 ## How to Run
 
-Run the main testing program:
+Run the sensor testing program:
 
 `py src/sensor_test.py`
 
-Run validation tests:
+Run the validation program:
 
 `py validation/test_validation.py`
 
 ## Output
-The program generates `output/test_results.csv` containing the sensor testing results.
+The generated results are saved in `output/test_results.csv`.
 
 ## Assumptions and Limitations
-- Sensor readings are simulated, not collected from physical hardware.
-- A reading greater than its threshold is treated as ALERT.
+- Sensor readings are simulated.
+- Values greater than the configured threshold trigger an ALERT.
 - Missing values and negative readings are treated as INVALID.
-- Sensor-specific physical units and operating ranges are not independently verified.
+- Physical sensor hardware was not used.
+- Sensor-specific physical units and operating ranges were not independently verified.
